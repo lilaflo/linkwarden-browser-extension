@@ -27,7 +27,7 @@ export async function createTag(baseUrl: string, apiKey: string, tagData: Create
     ]
   };
 
-  console.log('🏷️ Creating tag with request body:', JSON.stringify(requestBody, null, 2));
+  console.debug('🏷️ Creating tag with request body:', JSON.stringify(requestBody, null, 2));
 
   const response = await axios.post<{ response: ResponseTag[] }>(url, requestBody, {
     headers: {
@@ -36,7 +36,7 @@ export async function createTag(baseUrl: string, apiKey: string, tagData: Create
     },
   });
 
-  console.log('✅ Tag creation response:', response.data);
+  console.debug('✅ Tag creation response:', response.data);
 
   // Return the first (and only) created tag
   return response.data.response[0];

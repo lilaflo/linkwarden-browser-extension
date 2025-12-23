@@ -7,6 +7,7 @@ import { useMutation } from '@tanstack/react-query';
 import { getConfig } from '../lib/config.ts';
 import { createCollection } from '../lib/actions/collections.ts';
 import { createTag } from '../lib/actions/tags.ts';
+import { invalidateCache } from '../lib/cache.ts';
 import { AxiosError } from 'axios';
 import { toast } from '../../hooks/use-toast.ts';
 import { cn } from '../lib/utils.ts';
@@ -50,32 +51,37 @@ export const SearchDropdown: FC<SearchDropdownProps> = ({
 
   const { mutate: createNewItem } = useMutation({
     mutationFn: async (name: string) => {
-      console.log(`🔄 Starting ${type} creation for:`, name);
+      console.debug(`🔄 Starting ${type} creation for:`, name);
       const config = await getConfig();
 
       let result;
       if (type === 'collection') {
-        console.log('🏗️ Creating collection...');
+        console.debug('🏗️ Creating collection...');
         result = await createCollection(config.baseUrl, config.apiKey, { name: name.trim() });
       } else {
-        console.log('🏷️ Creating tag...');
+        console.debug('🏷️ Creating tag...');
         result = await createTag(config.baseUrl, config.apiKey, { name: name.trim() });
       }
 
-      console.log(`✅ Created ${type} result:`, result);
+      console.debug(`✅ Created ${type} result:`, result);
       return result;
     },
-    onSuccess: (newItem) => {
-      console.log(`Created new ${type}:`, newItem);
+    onSuccess: async (newItem) => {
+      console.debug(`Created new ${type}:`, newItem);
 
       if (multiple) {
         const currentValues = Array.isArray(value) ? value : [];
         const updatedValues = [...currentValues, newItem];
-        console.log(`Updated ${type} values:`, updatedValues);
+        console.debug(`Updated ${type} values:`, updatedValues);
         onChange(updatedValues);
       } else {
         onChange(newItem);
       }
+
+      // Invalidate cache to force fresh data fetch
+      await invalidateCache();
+      console.debug('📦 Cache invalidated, triggering refetch');
+
       onRefetch();
       setSearchQuery('');
       setOpen(false);

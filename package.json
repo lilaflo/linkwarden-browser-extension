@@ -1,7 +1,7 @@
 {
   "name": "linkwarden-extension",
   "private": true,
-  "version": "1.4.1",
+  "version": "1.4.2",
   "author": "Florian Fackler <github@fackler.xyz>",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,10 @@
     "build:firefox": "BROWSER=firefox npm run build",
     "build:chromium": "BROWSER=chromium npm run build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -42,6 +45,9 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
     "@types/firefox-webext-browser": "^120.0.0",
     "@types/node": "^24.6.2",
     "@types/react": "^19.2.0",
@@ -50,16 +56,19 @@
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "@vitejs/plugin-react": "^4.0.3",
+    "@vitest/ui": "^4.0.16",
     "autoprefixer": "^10.4.14",
     "eslint": "^8.45.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
+    "happy-dom": "^20.0.11",
     "postcss": "^8.4.27",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^3.3.3",
     "typescript": "^5.0.2",
     "vite": "^4.4.5",
+    "vitest": "^4.0.16",
     "webextension-polyfill": "^0.12.0"
   }
 }

@@ -255,6 +255,11 @@ export async function isCacheValid(maxAgeMs: number = 60000): Promise<boolean> {
   return (now - cacheTimestamp) < maxAgeMs;
 }
 
+export async function invalidateCache() {
+  console.debug('🔄 Invalidating collections/tags cache');
+  return await setCacheTimestamp(0);
+}
+
 // Cache functions for frontend 60-second caching
 // No background worker refresh - all caching happens in frontend on user action
 
